@@ -1,0 +1,3 @@
+# Stop Git on Windows from changing line endings, which corrupts PDFs.
+*.pdf binary
+vendor/** -text

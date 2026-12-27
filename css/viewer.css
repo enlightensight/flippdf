@@ -1,0 +1,98 @@
+:root {
+  --background: #15161a;
+  --accent: rgb(10, 201, 148);
+  --toolbar-height: 60px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--background);
+  color: #fff;
+  font: 14px/1.4 system-ui, sans-serif;
+}
+
+#stage {
+  height: calc(100% - var(--toolbar-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page {
+  background: #fff;
+}
+
+.page canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#toolbar {
+  height: var(--toolbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+#toolbar[hidden] {
+  display: none;
+}
+
+#toolbar button,
+#toolbar a {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+#toolbar button:hover,
+#toolbar a:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+#toolbar :focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+#toolbar button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+#sound[aria-pressed="false"] {
+  opacity: 0.4;
+}
+
+#autoplay[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--background);
+}
+
+#toolbar svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#counter {
+  min-width: 64px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
